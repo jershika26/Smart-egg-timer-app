@@ -11,7 +11,10 @@
     <div class="content" id="timerContent">
       <h1>Your Egg is Cooking!</h1>
       <p id="timer">00:00</p>
-      <button class="cancel-btn" onclick="cancelTimer()">Cancel</button>
+      <div class="timer-controls">
+        <button class="home-btn" id="pauseButton" aria-pressed="false" onclick="toggleTimer()">Pause</button>
+        <button class="cancel-btn" onclick="cancelTimer()">Cancel</button>
+      </div>
     </div>
   </div>
 
@@ -27,6 +30,9 @@
     const timerDisplay = document.getElementById("timer");
     const container = document.getElementById("timerContainer");
     const content = document.getElementById("timerContent");
+    const pauseButton = document.getElementById("pauseButton");
+    let timerInterval;
+    let isPaused = false;
     let alarmInterval;
     let audioCtx;
 
@@ -41,6 +47,18 @@
         timeInSeconds--;
         updateDisplay();
       }, 1000);
+    }
+
+    function toggleTimer() {
+      isPaused = !isPaused;
+      pauseButton.textContent = isPaused ? "Resume" : "Pause";
+      pauseButton.setAttribute("aria-pressed", isPaused);
+
+      if (isPaused) {
+        clearInterval(timerInterval);
+      } else {
+        startTimer();
+      }
     }
 
     function updateDisplay() {

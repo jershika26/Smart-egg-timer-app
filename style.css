@@ -117,6 +117,13 @@ body, html {
   animation: fadeIn 1s ease-in-out, pulse 1.5s infinite;
 }
 
+.timer-controls {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
 @keyframes fadeIn {
   from { opacity: 0; transform: scale(0.8); }
   to { opacity: 1; transform: scale(1); }
